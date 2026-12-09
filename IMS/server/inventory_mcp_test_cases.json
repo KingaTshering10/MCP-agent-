@@ -1,0 +1,315 @@
+{
+  "get_product_details": [
+    {
+      "test_name": "Valid Product Lookup",
+      "input": {
+        "product_id": "LAPTOP-001"
+      },
+      "expected": {
+        "product_id": "LAPTOP-001",
+        "name": "Dell Latitude 5440",
+        "status": "In Stock"
+      }
+    },
+    {
+      "test_name": "Lowercase Product Lookup",
+      "input": {
+        "product_id": "laptop-001"
+      },
+      "expected": {
+        "product_id": "LAPTOP-001"
+      }
+    },
+    {
+      "test_name": "Invalid Product",
+      "input": {
+        "product_id": "INVALID-001"
+      },
+      "expected": {
+        "error": true
+      }
+    }
+  ],
+  "get_all_products": [
+    {
+      "test_name": "Get Complete Inventory",
+      "input": {},
+      "expected": {
+        "product_count": 8
+      }
+    }
+  ],
+  "get_stock_level": [
+    {
+      "test_name": "Critical Stock Product",
+      "input": {
+        "product_id": "HEADSET-001"
+      },
+      "expected": {
+        "quantity_in_stock": 2,
+        "reorder_level": 8,
+        "status": "Critical"
+      }
+    },
+    {
+      "test_name": "Normal Stock Product",
+      "input": {
+        "product_id": "MONITOR-001"
+      },
+      "expected": {
+        "quantity_in_stock": 78,
+        "status": "In Stock"
+      }
+    },
+    {
+      "test_name": "Invalid Product",
+      "input": {
+        "product_id": "ABC-999"
+      },
+      "expected": {
+        "error": true
+      }
+    }
+  ],
+  "get_low_stock_products": [
+    {
+      "test_name": "Get All Low Stock Products",
+      "input": {},
+      "expected": {
+        "low_stock_count": 3,
+        "products": [
+          "LAPTOP-002",
+          "PRINTER-001",
+          "HEADSET-001"
+        ]
+      }
+    }
+  ],
+  "get_products_by_category": [
+    {
+      "test_name": "Laptop Category",
+      "input": {
+        "category": "Laptops"
+      },
+      "expected": {
+        "product_count": 2,
+        "products": [
+          "LAPTOP-001",
+          "LAPTOP-002"
+        ]
+      }
+    },
+    {
+      "test_name": "Accessories Category",
+      "input": {
+        "category": "Accessories"
+      },
+      "expected": {
+        "product_count": 3,
+        "products": [
+          "KEYBOARD-001",
+          "MOUSE-001",
+          "HEADSET-001"
+        ]
+      }
+    },
+    {
+      "test_name": "Non Existing Category",
+      "input": {
+        "category": "Furniture"
+      },
+      "expected": {
+        "product_count": 0
+      }
+    }
+  ],
+  "get_products_by_supplier": [
+    {
+      "test_name": "HP Supplier Products",
+      "input": {
+        "supplier": "HP"
+      },
+      "expected": {
+        "product_count": 2,
+        "products": [
+          "LAPTOP-002",
+          "PRINTER-001"
+        ]
+      }
+    },
+    {
+      "test_name": "Dell Supplier Products",
+      "input": {
+        "supplier": "Dell Technologies"
+      },
+      "expected": {
+        "product_count": 2,
+        "products": [
+          "LAPTOP-001",
+          "MONITOR-001"
+        ]
+      }
+    },
+    {
+      "test_name": "Unknown Supplier",
+      "input": {
+        "supplier": "Apple"
+      },
+      "expected": {
+        "product_count": 0
+      }
+    }
+  ],
+  "get_products_by_warehouse": [
+    {
+      "test_name": "Warehouse A Products",
+      "input": {
+        "warehouse": "Warehouse-A"
+      },
+      "expected": {
+        "product_count": 4,
+        "products": [
+          "LAPTOP-001",
+          "LAPTOP-002",
+          "KEYBOARD-001",
+          "MOUSE-001"
+        ]
+      }
+    },
+    {
+      "test_name": "Warehouse B Products",
+      "input": {
+        "warehouse": "Warehouse-B"
+      },
+      "expected": {
+        "product_count": 2,
+        "products": [
+          "MONITOR-001",
+          "ROUTER-001"
+        ]
+      }
+    },
+    {
+      "test_name": "Warehouse C Products",
+      "input": {
+        "warehouse": "Warehouse-C"
+      },
+      "expected": {
+        "product_count": 2,
+        "products": [
+          "PRINTER-001",
+          "HEADSET-001"
+        ]
+      }
+    }
+  ],
+  "search_products": [
+    {
+      "test_name": "Search Laptop",
+      "input": {
+        "keyword": "laptop"
+      },
+      "expected": {
+        "matches_found": 2,
+        "products": [
+          "LAPTOP-001",
+          "LAPTOP-002"
+        ]
+      }
+    },
+    {
+      "test_name": "Search Accessories",
+      "input": {
+        "keyword": "accessories"
+      },
+      "expected": {
+        "matches_found": 3,
+        "products": [
+          "KEYBOARD-001",
+          "MOUSE-001",
+          "HEADSET-001"
+        ]
+      }
+    },
+    {
+      "test_name": "No Search Results",
+      "input": {
+        "keyword": "iphone"
+      },
+      "expected": {
+        "matches_found": 0
+      }
+    }
+  ],
+  "get_inventory_value": [
+    {
+      "test_name": "Calculate Inventory Value",
+      "input": {},
+      "expected": {
+        "total_inventory_value": 105360
+      }
+    }
+  ],
+  "get_reorder_recommendations": [
+    {
+      "test_name": "Generate Reorder Recommendations",
+      "input": {},
+      "expected": {
+        "recommendation_count": 3,
+        "recommendations": {
+          "LAPTOP-002": {
+            "recommended_order_quantity": 18
+          },
+          "PRINTER-001": {
+            "recommended_order_quantity": 16
+          },
+          "HEADSET-001": {
+            "recommended_order_quantity": 14
+          }
+        }
+      }
+    }
+  ],
+  "agent_conversation_tests": [
+    {
+      "user_query": "Show complete details for LAPTOP-001",
+      "expected_tool": "get_product_details"
+    },
+    {
+      "user_query": "How many HP printers are in stock?",
+      "expected_tool": "search_products"
+    },
+    {
+      "user_query": "Show me all products in Warehouse-A",
+      "expected_tool": "get_products_by_warehouse"
+    },
+    {
+      "user_query": "Which products need immediate replenishment?",
+      "expected_tool": "get_low_stock_products"
+    },
+    {
+      "user_query": "What is the current inventory value?",
+      "expected_tool": "get_inventory_value"
+    },
+    {
+      "user_query": "Show all products supplied by Dell Technologies",
+      "expected_tool": "get_products_by_supplier"
+    },
+    {
+      "user_query": "Find all accessory products",
+      "expected_tool": "get_products_by_category"
+    },
+    {
+      "user_query": "Which warehouse stores routers?",
+      "expected_tool": "search_products"
+    },
+    {
+      "user_query": "Give me reorder recommendations",
+      "expected_tool": "get_reorder_recommendations"
+    },
+    {
+      "user_query": "Provide an inventory health summary",
+      "expected_tool": "get_all_products"
+    }
+  ]
+}
